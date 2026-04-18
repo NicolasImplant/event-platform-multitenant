@@ -1,0 +1,118 @@
+{
+  "app": {
+    "name": "Mis Eventos"
+  },
+  "nav": {
+    "events": "Eventos",
+    "myRegistrations": "Mis Inscripciones",
+    "profile": "Perfil"
+  },
+  "auth": {
+    "login": "Iniciar sesión",
+    "loginSubtitle": "Accede a tu organización",
+    "register": "Crear organización",
+    "registerSubtitle": "Registra tu organización y crea tu cuenta de administrador",
+    "logout": "Cerrar sesión",
+    "tenantSlug": "Identificador de organización",
+    "tenantSlugHint": "Solo letras minúsculas, números y guiones (ej: mi-empresa)",
+    "tenantName": "Nombre de la organización",
+    "email": "Correo electrónico",
+    "password": "Contraseña",
+    "fullName": "Nombre completo",
+    "noAccount": "¿No tienes cuenta?",
+    "hasAccount": "¿Ya tienes cuenta?",
+    "registerLink": "Crear organización",
+    "loginLink": "Iniciar sesión",
+    "registerSuccess": "¡Organización creada con éxito! Bienvenido.",
+    "loginSuccess": "Sesión iniciada correctamente"
+  },
+  "events": {
+    "title": "Eventos",
+    "search": "Buscar eventos",
+    "searchPlaceholder": "Título, descripción o etiquetas...",
+    "filterByStatus": "Estado",
+    "allStatuses": "Todos los estados",
+    "total_one": "{{count}} evento",
+    "total_other": "{{count}} eventos",
+    "empty": "No hay eventos",
+    "emptyDescription": "No se encontraron eventos con los filtros aplicados.",
+    "list": "Lista de eventos",
+    "notFound": "Evento no encontrado",
+    "location": "Ubicación",
+    "startDate": "Fecha de inicio",
+    "endDate": "Fecha de fin",
+    "capacity": "Aforo",
+    "available": "disponibles",
+    "tags": "Etiquetas",
+    "register": "Inscribirme",
+    "cancelRegistration": "Cancelar inscripción",
+    "registrationSuccess": "¡Inscripción realizada con éxito!",
+    "cancellationSuccess": "Inscripción cancelada.",
+    "status": {
+      "draft": "Borrador",
+      "published": "Publicado",
+      "full": "Sin cupos",
+      "cancelled": "Cancelado",
+      "finished": "Finalizado"
+    }
+  },
+  "registrations": {
+    "list": "Mis inscripciones",
+    "empty": "Sin inscripciones",
+    "emptyDescription": "Todavía no te has inscrito a ningún evento. ¡Explora los eventos disponibles!",
+    "registeredAt": "Inscrito el {{date}}",
+    "cancelledAt": "Cancelado el {{date}}",
+    "status": {
+      "confirmed": "Confirmada",
+      "cancelled": "Cancelada"
+    }
+  },
+  "sessions": {
+    "title": "Sesiones",
+    "empty": "Este evento no tiene sesiones programadas.",
+    "room": "Sala",
+    "speaker": "Ponente",
+    "capacity": "Aforo"
+  },
+  "common": {
+    "loading": "Cargando...",
+    "genericError": "Ocurrió un error inesperado. Intenta de nuevo.",
+    "back": "Volver",
+    "previous": "Anterior",
+    "next": "Siguiente",
+    "page": "Página {{current}} de {{total}}",
+    "previousPage": "Página anterior",
+    "nextPage": "Página siguiente",
+    "pagination": "Paginación",
+    "save": "Guardar",
+    "cancel": "Cancelar",
+    "delete": "Eliminar",
+    "edit": "Editar",
+    "create": "Crear",
+    "confirm": "Confirmar"
+  },
+  "errors": {
+    "AUTH_ERROR": "Error de autenticación",
+    "INVALID_CREDENTIALS": "Email o contraseña incorrectos",
+    "TOKEN_EXPIRED": "Tu sesión expiró. Inicia sesión nuevamente",
+    "TOKEN_INVALID": "Token inválido. Inicia sesión nuevamente",
+    "INSUFFICIENT_PERMISSIONS": "No tienes permisos para realizar esta acción",
+    "NOT_FOUND": "El recurso solicitado no existe",
+    "ALREADY_EXISTS": "Ya existe un registro con esos datos",
+    "CONFLICT": "Conflicto con el estado actual del recurso",
+    "BUSINESS_ERROR": "Error en la lógica del sistema",
+    "EVENT_FULL": "Este evento ya no tiene cupos disponibles",
+    "EVENT_NOT_PUBLISHED": "Este evento no está disponible para inscripción",
+    "SCHEDULE_CONFLICT": "El horario de la sesión se solapa con otra existente",
+    "SESSION_OUT_OF_RANGE": "La sesión debe estar dentro del rango de fechas del evento",
+    "REGISTRATION_NOT_ALLOWED": "No es posible inscribirse a este evento",
+    "ALREADY_REGISTERED": "Ya estás inscrito en este evento",
+    "NOT_REGISTERED": "No estás inscrito en este evento",
+    "CAPACITY_EXCEEDED": "La capacidad solicitada supera el límite permitido",
+    "STORAGE_ERROR": "Error en el servicio de almacenamiento",
+    "FILE_UPLOAD_ERROR": "Error al subir el archivo",
+    "FILE_SIZE_EXCEEDED": "El archivo supera el tamaño máximo de 5 MB",
+    "FILE_TYPE_NOT_ALLOWED": "Tipo de archivo no permitido. Usa JPG, PNG o WebP",
+    "INTERNAL_ERROR": "Error interno del servidor. Intenta de nuevo"
+  }
+}

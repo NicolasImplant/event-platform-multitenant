@@ -1,0 +1,211 @@
+# ══════════════════════════════════════════════════════════════════════════════
+# SECRETS — nunca commitear
+# ══════════════════════════════════════════════════════════════════════════════
+
+# .env raíz (sustitución de variables en docker-compose)
+/.env
+
+# .env en cualquier subcarpeta del monorepo (backend/.env, frontend/.env, etc.)
+**/.env
+**/.env.local
+**/.env.*.local
+**/.env.production
+**/.env.staging
+
+# Preservar los templates de documentación
+!**/.env.example
+
+
+# ══════════════════════════════════════════════════════════════════════════════
+# PYTHON / BACKEND
+# ══════════════════════════════════════════════════════════════════════════════
+
+# Bytecode
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+
+# Distribución / empaquetado
+*.egg
+*.egg-info/
+dist/
+build/
+.eggs/
+.Python
+MANIFEST
+
+# Entornos virtuales
+.venv/
+venv/
+env/
+ENV/
+backend/.venv/
+backend/venv/
+
+# Poetry
+# poetry.lock → SÍ se commitea (reproducibilidad)
+.poetry/
+
+# Testing
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+*.cover
+nosetests.xml
+test-results/
+
+# Type checkers
+.mypy_cache/
+.dmypy.json
+dmypy.json
+.pyright/
+.pytype/
+pyrightconfig.json
+
+# Logs de la app
+backend/logs/
+logs/
+*.log
+
+# Alembic — las versiones SÍ se commitean; sólo ignorar artefactos
+*.pyc
+
+
+# ══════════════════════════════════════════════════════════════════════════════
+# NODE / FRONTEND
+# ══════════════════════════════════════════════════════════════════════════════
+
+# Dependencias
+node_modules/
+.pnp
+.pnp.js
+.yarn/cache
+.yarn/unplugged
+.yarn/build-state.yml
+.yarn/install-state.gz
+
+# Build outputs
+frontend/dist/
+frontend/build/
+dist/
+build/
+
+# TypeScript
+*.tsbuildinfo
+frontend/*.tsbuildinfo
+
+# Vite
+.vite/
+
+# Vitest coverage
+coverage/
+frontend/coverage/
+
+# Storybook
+storybook-static/
+frontend/storybook-static/
+
+# Next.js (por si se migra a Next en el futuro)
+.next/
+out/
+
+# Caché de herramientas
+.eslintcache
+.stylelintcache
+.parcel-cache/
+
+
+# ══════════════════════════════════════════════════════════════════════════════
+# POSTMAN — pueden contener tokens y credenciales
+# ══════════════════════════════════════════════════════════════════════════════
+
+postman/
+*.postman_collection.json
+*.postman_environment.json
+*.postman_globals.json
+
+
+# ══════════════════════════════════════════════════════════════════════════════
+# DOCKER
+# ══════════════════════════════════════════════════════════════════════════════
+
+# Volúmenes de datos montados localmente
+postgres_data/
+minio_data/
+
+
+# ══════════════════════════════════════════════════════════════════════════════
+# IDEs Y EDITORES
+# ══════════════════════════════════════════════════════════════════════════════
+
+# VS Code — ignorar configuración personal, mantener extensiones compartidas si aplica
+.vscode/
+!.vscode/extensions.json
+
+# JetBrains (PyCharm, WebStorm, IntelliJ)
+.idea/
+*.iml
+*.iws
+*.ipr
+
+# Cursor
+.cursor/
+
+# Vim / Neovim
+*.swp
+*.swo
+*~
+.netrwhist
+
+# Emacs
+\#*\#
+.\#*
+
+
+# ══════════════════════════════════════════════════════════════════════════════
+# SISTEMAS OPERATIVOS
+# ══════════════════════════════════════════════════════════════════════════════
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+__MACOSX/
+
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+Desktop.ini
+$RECYCLE.BIN/
+*.lnk
+
+# Linux
+.fuse_hidden*
+.directory
+.Trash-*
+.nfs*
+
+
+# ══════════════════════════════════════════════════════════════════════════════
+# MISCELÁNEA
+# ══════════════════════════════════════════════════════════════════════════════
+
+# Archivos temporales
+*.tmp
+*.temp
+*.bak
+*.orig
+*.rej
+
+# Reportes de herramientas CI/CD
+junit.xml
+test-report.xml
