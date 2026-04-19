@@ -155,6 +155,9 @@ minio_data/
 # Cursor
 .cursor/
 
+# Claude Code
+.claude/
+
 # Vim / Neovim
 *.swp
 *.swo
