@@ -1,7 +1,7 @@
 from datetime import datetime
 from uuid import UUID
 
-from pydantic import BaseModel, model_validator
+from pydantic import BaseModel, field_validator, model_validator
 
 
 class SessionCreate(BaseModel):
@@ -12,6 +12,13 @@ class SessionCreate(BaseModel):
     end_time: datetime
     max_capacity: int | None = None
     speaker_id: UUID | None = None
+
+    @field_validator("start_time", "end_time", mode="after")
+    @classmethod
+    def strip_timezone(cls, v: object) -> object:
+        if isinstance(v, datetime) and v.tzinfo is not None:
+            return v.replace(tzinfo=None)
+        return v
 
     @model_validator(mode="after")
     def times_coherent(self) -> "SessionCreate":
@@ -28,6 +35,13 @@ class SessionUpdate(BaseModel):
     end_time: datetime | None = None
     max_capacity: int | None = None
     speaker_id: UUID | None = None
+
+    @field_validator("start_time", "end_time", mode="after")
+    @classmethod
+    def strip_timezone(cls, v: object) -> object:
+        if isinstance(v, datetime) and v.tzinfo is not None:
+            return v.replace(tzinfo=None)
+        return v
 
 
 class SessionResponse(BaseModel):

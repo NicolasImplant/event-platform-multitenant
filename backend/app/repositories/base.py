@@ -46,8 +46,8 @@ class BaseRepository(IRepository[ModelT], Generic[ModelT]):
         instance = await self.get_by_id(id)
         if not instance:
             return None
-        from datetime import datetime, timezone
-        data["updated_at"] = datetime.now(timezone.utc)
+        from app.models.base import utcnow
+        data["updated_at"] = utcnow()
         for key, value in data.items():
             if hasattr(instance, key):
                 setattr(instance, key, value)

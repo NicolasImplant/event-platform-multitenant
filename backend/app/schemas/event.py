@@ -15,6 +15,13 @@ class EventCreate(BaseModel):
     max_capacity: int
     tags: str | None = None
 
+    @field_validator("start_date", "end_date", mode="after")
+    @classmethod
+    def strip_timezone(cls, v: object) -> object:
+        if isinstance(v, datetime) and v.tzinfo is not None:
+            return v.replace(tzinfo=None)
+        return v
+
     @field_validator("max_capacity")
     @classmethod
     def capacity_positive(cls, v: int) -> int:
@@ -38,6 +45,13 @@ class EventUpdate(BaseModel):
     max_capacity: int | None = None
     status: EventStatus | None = None
     tags: str | None = None
+
+    @field_validator("start_date", "end_date", mode="after")
+    @classmethod
+    def strip_timezone(cls, v: object) -> object:
+        if isinstance(v, datetime) and v.tzinfo is not None:
+            return v.replace(tzinfo=None)
+        return v
 
 
 class EventResponse(BaseModel):

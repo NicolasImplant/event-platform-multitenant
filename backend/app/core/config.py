@@ -53,7 +53,8 @@ class Settings(BaseSettings):
 
     # ── Storage ───────────────────────────────────────────────────────────────
     STORAGE_BACKEND: Literal["minio", "s3", "local"] = "minio"
-    STORAGE_ENDPOINT_URL: str = "http://localhost:9000"
+    STORAGE_ENDPOINT_URL: str = "http://localhost:9000"      # URL interna (Docker → MinIO)
+    STORAGE_PUBLIC_URL: str = "http://localhost:9000"         # URL que ve el browser
     STORAGE_ACCESS_KEY: str = ""
     STORAGE_SECRET_KEY: str = ""
     STORAGE_BUCKET_EVENTS: str = "events"

@@ -30,6 +30,7 @@ class S3StorageService(IStorageService):
         return kwargs
 
     async def ensure_bucket(self, bucket: str) -> None:
+        import json
         session = self._session()
         async with session.client("s3", **self._client_kwargs()) as client:
             try:
@@ -37,6 +38,21 @@ class S3StorageService(IStorageService):
             except Exception:
                 await client.create_bucket(Bucket=bucket)
                 logger.info("bucket_created", bucket=bucket)
+
+            # Política pública de lectura (MinIO ≥ RELEASE.2023 deshabilita ACLs)
+            policy = json.dumps({
+                "Version": "2012-10-17",
+                "Statement": [{
+                    "Effect": "Allow",
+                    "Principal": {"AWS": ["*"]},
+                    "Action": ["s3:GetObject"],
+                    "Resource": [f"arn:aws:s3:::{bucket}/*"],
+                }],
+            })
+            try:
+                await client.put_bucket_policy(Bucket=bucket, Policy=policy)
+            except Exception as exc:
+                logger.warning("bucket_policy_skipped", bucket=bucket, error=str(exc))
 
     async def upload(
         self,
@@ -53,7 +69,7 @@ class S3StorageService(IStorageService):
                     file,
                     bucket,
                     filename,
-                    ExtraArgs={"ContentType": content_type, "ACL": "public-read"},
+                    ExtraArgs={"ContentType": content_type},
                 )
                 logger.info("file_uploaded", bucket=bucket, filename=filename)
                 return await self.get_url(filename, bucket)
@@ -71,5 +87,5 @@ class S3StorageService(IStorageService):
                 logger.warning("file_delete_failed", bucket=bucket, filename=filename, error=str(exc))
 
     async def get_url(self, filename: str, bucket: str) -> str:
-        base = settings.STORAGE_ENDPOINT_URL.rstrip("/")
+        base = settings.STORAGE_PUBLIC_URL.rstrip("/")
         return f"{base}/{bucket}/{filename}"
