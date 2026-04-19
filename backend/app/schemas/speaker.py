@@ -1,3 +1,5 @@
+from uuid import UUID
+
 from pydantic import BaseModel, EmailStr
 
 
@@ -14,8 +16,8 @@ class SpeakerUpdate(BaseModel):
 
 
 class SpeakerResponse(BaseModel):
-    id: str
-    tenant_id: str
+    id: UUID
+    tenant_id: UUID
     name: str
     bio: str | None
     email: str | None

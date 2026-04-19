@@ -1,0 +1,48 @@
+# ══ Secretos ══════════════════════════════════════════════════════════════════
+.env
+.env.*
+!.env.example
+
+# ══ Entornos virtuales ════════════════════════════════════════════════════════
+.venv/
+venv/
+env/
+
+# ══ Python cache ══════════════════════════════════════════════════════════════
+__pycache__/
+*.py[cod]
+*.pyo
+*.so
+*.egg
+*.egg-info/
+
+# ══ Testing y cobertura ═══════════════════════════════════════════════════════
+.pytest_cache/
+.coverage
+htmlcov/
+coverage.xml
+tests/
+
+# ══ Type checkers ════════════════════════════════════════════════════════════
+.mypy_cache/
+.pyright/
+
+# ══ Logs ══════════════════════════════════════════════════════════════════════
+logs/
+*.log
+
+# ══ Alembic — no necesario en runtime (tablas se crean vía lifespan) ══════════
+alembic/
+
+# ══ Documentación y herramientas locales ══════════════════════════════════════
+README.md
+.git/
+.gitignore
+.dockerignore
+
+# ══ IDEs y OS ═════════════════════════════════════════════════════════════════
+.vscode/
+.idea/
+.cursor/
+.DS_Store
+Thumbs.db

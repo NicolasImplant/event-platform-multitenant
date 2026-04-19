@@ -39,8 +39,8 @@ export function useAuth() {
       toast.success(t('auth.registerSuccess'))
       navigate(ROUTES.EVENTS)
     },
-    onError: (error) => {
-      toast.error(getErrorMessage(error))
+    onError: () => {
+      // El error se muestra inline en RegisterPage; no duplicar con toast
     },
   })
 
@@ -57,5 +57,6 @@ export function useAuth() {
     logout,
     isLoggingIn: loginMutation.isPending,
     isRegistering: registerMutation.isPending,
+    registerError: registerMutation.error,
   }
 }

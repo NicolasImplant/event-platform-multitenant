@@ -1,4 +1,5 @@
 from datetime import datetime
+from uuid import UUID
 
 from pydantic import BaseModel
 
@@ -6,9 +7,9 @@ from app.models.registration import RegistrationStatus
 
 
 class EventRegistrationResponse(BaseModel):
-    id: str
-    user_id: str
-    event_id: str
+    id: UUID
+    user_id: UUID
+    event_id: UUID
     status: RegistrationStatus
     created_at: datetime
     cancelled_at: datetime | None
@@ -17,16 +18,16 @@ class EventRegistrationResponse(BaseModel):
 
 
 class SessionRegistrationResponse(BaseModel):
-    id: str
-    user_id: str
-    session_id: str
+    id: UUID
+    user_id: UUID
+    session_id: UUID
     created_at: datetime
 
     model_config = {"from_attributes": True}
 
 
 class AttendeeResponse(BaseModel):
-    user_id: str
+    user_id: UUID
     full_name: str
     email: str
     status: RegistrationStatus

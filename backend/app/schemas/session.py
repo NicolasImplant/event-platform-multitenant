@@ -31,9 +31,9 @@ class SessionUpdate(BaseModel):
 
 
 class SessionResponse(BaseModel):
-    id: str
-    event_id: str
-    speaker_id: str | None
+    id: UUID
+    event_id: UUID
+    speaker_id: UUID | None
     title: str
     description: str | None
     room: str | None

@@ -19,9 +19,10 @@ const schema = z.object({
 interface RegisterFormProps {
   onSubmit: (data: RegisterRequest) => void
   isLoading: boolean
+  apiError?: string
 }
 
-export function RegisterForm({ onSubmit, isLoading }: RegisterFormProps) {
+export function RegisterForm({ onSubmit, isLoading, apiError }: RegisterFormProps) {
   const { t } = useTranslation()
   const {
     register,
@@ -68,6 +69,11 @@ export function RegisterForm({ onSubmit, isLoading }: RegisterFormProps) {
         required
         {...register('password')}
       />
+      {apiError && (
+        <p role="alert" className="rounded-md bg-red-50 px-3 py-2 text-sm text-red-700">
+          {apiError}
+        </p>
+      )}
       <Button type="submit" loading={isLoading} className="mt-2 w-full">
         {t('auth.register')}
       </Button>

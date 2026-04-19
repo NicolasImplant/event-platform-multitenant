@@ -2,11 +2,19 @@ import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { RegisterForm } from '@/components/auth'
 import { useAuth } from '@/hooks/useAuth'
+import { getErrorMessage } from '@/services/http'
+import { ApiException } from '@/types'
 import { ROUTES } from '@/constants'
 
 export function RegisterPage() {
   const { t } = useTranslation()
-  const { register, isRegistering } = useAuth()
+  const { register, isRegistering, registerError } = useAuth()
+
+  const inlineError = registerError
+    ? registerError instanceof ApiException && registerError.code === 'ALREADY_EXISTS'
+      ? t('auth.tenantSlugTaken')
+      : getErrorMessage(registerError)
+    : undefined
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-gray-50 px-4 py-12">
@@ -17,7 +25,7 @@ export function RegisterPage() {
         </div>
 
         <div className="rounded-xl bg-white p-8 shadow-md">
-          <RegisterForm onSubmit={register} isLoading={isRegistering} />
+          <RegisterForm onSubmit={register} isLoading={isRegistering} apiError={inlineError} />
 
           <p className="mt-6 text-center text-sm text-gray-600">
             {t('auth.hasAccount')}{' '}

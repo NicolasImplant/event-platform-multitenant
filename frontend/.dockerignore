@@ -1,0 +1,36 @@
+# ══ Secretos ══════════════════════════════════════════════════════════════════
+.env
+.env.*
+!.env.example
+
+# ══ Dependencias (se reinstalan con npm ci) ═══════════════════════════════════
+node_modules/
+
+# ══ Build outputs anteriores ══════════════════════════════════════════════════
+dist/
+build/
+
+# ══ Testing y cobertura ═══════════════════════════════════════════════════════
+coverage/
+
+# ══ Storybook ════════════════════════════════════════════════════════════════
+storybook-static/
+
+# ══ Caché de herramientas ════════════════════════════════════════════════════
+.vite/
+.eslintcache
+.stylelintcache
+*.tsbuildinfo
+
+# ══ Documentación y herramientas locales ══════════════════════════════════════
+README.md
+.git/
+.gitignore
+.dockerignore
+
+# ══ IDEs y OS ═════════════════════════════════════════════════════════════════
+.vscode/
+.idea/
+.cursor/
+.DS_Store
+Thumbs.db

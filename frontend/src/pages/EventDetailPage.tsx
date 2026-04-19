@@ -7,7 +7,7 @@ import { useAuthStore } from '@/store/auth.store'
 import { EventStatusBadge } from '@/components/events'
 import { Button, Spinner } from '@/components/ui'
 import { sessionService } from '@/services'
-import { formatDate, formatDateTime, parseTags } from '@/lib/utils'
+import { formatDateTime, parseTags } from '@/lib/utils'
 import { EventStatus, UserRole } from '@/types'
 import { ROUTES } from '@/constants'
 

@@ -1,3 +1,5 @@
+from uuid import UUID
+
 from pydantic import BaseModel, EmailStr, field_validator
 
 from app.models.user import UserRole
@@ -31,8 +33,8 @@ class UserProfileUpdate(BaseModel):
 
 
 class UserResponse(BaseModel):
-    id: str
-    tenant_id: str
+    id: UUID
+    tenant_id: UUID
     email: str
     full_name: str
     role: UserRole

@@ -1,4 +1,5 @@
 from datetime import datetime
+from uuid import UUID
 
 from pydantic import BaseModel, field_validator, model_validator
 
@@ -40,9 +41,9 @@ class EventUpdate(BaseModel):
 
 
 class EventResponse(BaseModel):
-    id: str
-    tenant_id: str
-    organizer_id: str
+    id: UUID
+    tenant_id: UUID
+    organizer_id: UUID
     title: str
     description: str | None
     location: str

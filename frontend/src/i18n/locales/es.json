@@ -24,6 +24,7 @@
     "registerLink": "Crear organización",
     "loginLink": "Iniciar sesión",
     "registerSuccess": "¡Organización creada con éxito! Bienvenido.",
+    "tenantSlugTaken": "Este identificador ya está en uso. Si ya tienes una organización, inicia sesión en su lugar.",
     "loginSuccess": "Sesión iniciada correctamente"
   },
   "events": {
