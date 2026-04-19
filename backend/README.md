@@ -624,6 +624,7 @@ Servicios disponibles:
 
 | Servicio | URL | Notas |
 |---|---|---|
+| Frontend SPA | `http://localhost:3000` | React + nginx |
 | Backend API | `http://localhost:8000` | FastAPI |
 | Swagger UI | `http://localhost:8000/docs` | Documentación interactiva |
 | ReDoc | `http://localhost:8000/redoc` | Documentación alternativa |
@@ -701,3 +702,7 @@ Al activar `OTP_ENABLED=true`, `NotificationFactory` delegará a `NotificationFa
 4. **Logging estructurado (JSON)**: En producción (`LOG_FORMAT=json`), los logs son directamente ingestables por Datadog, CloudWatch, ELK o cualquier agregador compatible con JSON.
 
 5. **Paginación obligatoria**: Todos los endpoints de listado tienen `limit` máximo configurable (`PAGINATION_MAX_SIZE`) para evitar respuestas sin límite.
+
+6. **CORS configurable**: `CORS_ORIGINS` acepta una lista CSV de orígenes permitidos. Para producción con dominio propio, solo actualizar esta variable. El backend ya sirve los headers necesarios para que el browser consuma la API directamente desde el frontend (sin proxy).
+
+7. **Colección Postman**: `postman/mis-eventos.postman_collection.json` + `postman/mis-eventos.postman_environment.json` cubren el 100% de los endpoints. Útil para QA, staging y onboarding de integradores externos.

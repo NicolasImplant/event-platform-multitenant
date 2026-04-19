@@ -17,8 +17,20 @@ const EventsPage = lazy(() =>
 const EventDetailPage = lazy(() =>
   import('@/pages/EventDetailPage').then((m) => ({ default: m.EventDetailPage })),
 )
+const EventFormPage = lazy(() =>
+  import('@/pages/EventFormPage').then((m) => ({ default: m.EventFormPage })),
+)
 const MyRegistrationsPage = lazy(() =>
   import('@/pages/MyRegistrationsPage').then((m) => ({ default: m.MyRegistrationsPage })),
+)
+const SpeakersPage = lazy(() =>
+  import('@/pages/SpeakersPage').then((m) => ({ default: m.SpeakersPage })),
+)
+const UsersPage = lazy(() =>
+  import('@/pages/UsersPage').then((m) => ({ default: m.UsersPage })),
+)
+const ProfilePage = lazy(() =>
+  import('@/pages/ProfilePage').then((m) => ({ default: m.ProfilePage })),
 )
 
 function PageLoader() {
@@ -29,23 +41,19 @@ function PageLoader() {
   )
 }
 
+function Lazy({ children }: { children: React.ReactNode }) {
+  return <Suspense fallback={<PageLoader />}>{children}</Suspense>
+}
+
 const router = createBrowserRouter([
   // Rutas públicas
   {
     path: ROUTES.LOGIN,
-    element: (
-      <Suspense fallback={<PageLoader />}>
-        <LoginPage />
-      </Suspense>
-    ),
+    element: <Lazy><LoginPage /></Lazy>,
   },
   {
     path: ROUTES.REGISTER,
-    element: (
-      <Suspense fallback={<PageLoader />}>
-        <RegisterPage />
-      </Suspense>
-    ),
+    element: <Lazy><RegisterPage /></Lazy>,
   },
   // Rutas protegidas — requieren autenticación
   {
@@ -60,27 +68,36 @@ const router = createBrowserRouter([
           },
           {
             path: ROUTES.EVENTS,
-            element: (
-              <Suspense fallback={<PageLoader />}>
-                <EventsPage />
-              </Suspense>
-            ),
+            element: <Lazy><EventsPage /></Lazy>,
+          },
+          // EVENT_CREATE debe ir antes que EVENT_DETAIL para que /nuevo no sea tratado como :id
+          {
+            path: ROUTES.EVENT_CREATE,
+            element: <Lazy><EventFormPage /></Lazy>,
+          },
+          {
+            path: ROUTES.EVENT_EDIT,
+            element: <Lazy><EventFormPage /></Lazy>,
           },
           {
             path: ROUTES.EVENT_DETAIL,
-            element: (
-              <Suspense fallback={<PageLoader />}>
-                <EventDetailPage />
-              </Suspense>
-            ),
+            element: <Lazy><EventDetailPage /></Lazy>,
           },
           {
             path: ROUTES.MY_REGISTRATIONS,
-            element: (
-              <Suspense fallback={<PageLoader />}>
-                <MyRegistrationsPage />
-              </Suspense>
-            ),
+            element: <Lazy><MyRegistrationsPage /></Lazy>,
+          },
+          {
+            path: ROUTES.SPEAKERS,
+            element: <Lazy><SpeakersPage /></Lazy>,
+          },
+          {
+            path: ROUTES.USERS,
+            element: <Lazy><UsersPage /></Lazy>,
+          },
+          {
+            path: ROUTES.PROFILE,
+            element: <Lazy><ProfilePage /></Lazy>,
           },
         ],
       },

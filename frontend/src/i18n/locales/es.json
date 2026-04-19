@@ -5,6 +5,8 @@
   "nav": {
     "events": "Eventos",
     "myRegistrations": "Mis Inscripciones",
+    "speakers": "Ponentes",
+    "users": "Usuarios",
     "profile": "Perfil"
   },
   "auth": {
@@ -49,12 +51,43 @@
     "cancelRegistration": "Cancelar inscripción",
     "registrationSuccess": "¡Inscripción realizada con éxito!",
     "cancellationSuccess": "Inscripción cancelada.",
+    "create": "Crear evento",
+    "edit": "Editar evento",
+    "delete": "Eliminar evento",
+    "deleteConfirm": "¿Eliminar este evento? Esta acción no se puede deshacer.",
+    "deleteSuccess": "Evento eliminado.",
+    "createSuccess": "Evento creado con éxito.",
+    "updateSuccess": "Evento actualizado.",
+    "imageUploadSuccess": "Imagen subida con éxito.",
+    "publish": "Publicar",
+    "cancelEvent": "Cancelar evento",
+    "attendees": "Asistentes",
+    "attendeesList": "Lista de asistentes",
+    "noAttendees": "Ningún asistente registrado aún.",
+    "organizer": "Organizador",
+    "manageEvent": "Gestionar",
     "status": {
       "draft": "Borrador",
       "published": "Publicado",
       "full": "Sin cupos",
       "cancelled": "Cancelado",
       "finished": "Finalizado"
+    },
+    "form": {
+      "title": "Título",
+      "titlePlaceholder": "Nombre del evento",
+      "description": "Descripción",
+      "descriptionPlaceholder": "Describe el evento...",
+      "location": "Ubicación",
+      "locationPlaceholder": "Ciudad, venue o enlace virtual",
+      "startDate": "Fecha y hora de inicio",
+      "endDate": "Fecha y hora de fin",
+      "maxCapacity": "Aforo máximo",
+      "tags": "Etiquetas",
+      "tagsHint": "Separadas por coma (ej: tecnologia,ia,innovacion)",
+      "image": "Imagen del evento",
+      "imageHint": "JPG, PNG o WebP, máximo 5 MB",
+      "imageChange": "Cambiar imagen"
     }
   },
   "registrations": {
@@ -73,7 +106,84 @@
     "empty": "Este evento no tiene sesiones programadas.",
     "room": "Sala",
     "speaker": "Ponente",
-    "capacity": "Aforo"
+    "capacity": "Aforo",
+    "create": "Agregar sesión",
+    "edit": "Editar sesión",
+    "deleteConfirm": "¿Eliminar esta sesión? Esta acción no se puede deshacer.",
+    "deleteSuccess": "Sesión eliminada.",
+    "createSuccess": "Sesión creada.",
+    "updateSuccess": "Sesión actualizada.",
+    "noSpeaker": "Sin ponente asignado",
+    "form": {
+      "title": "Título de la sesión",
+      "description": "Descripción",
+      "room": "Sala / Ubicación",
+      "startTime": "Hora de inicio",
+      "endTime": "Hora de fin",
+      "maxCapacity": "Aforo máximo",
+      "maxCapacityHint": "Dejar vacío para usar el aforo del evento",
+      "speaker": "Ponente",
+      "speakerNone": "Sin ponente"
+    }
+  },
+  "speakers": {
+    "title": "Ponentes",
+    "empty": "No hay ponentes registrados.",
+    "emptyDescription": "Agrega ponentes para asignarlos a las sesiones de tus eventos.",
+    "create": "Nuevo ponente",
+    "edit": "Editar ponente",
+    "deleteConfirm": "¿Eliminar este ponente? Esta acción no se puede deshacer.",
+    "deleteSuccess": "Ponente eliminado.",
+    "createSuccess": "Ponente creado.",
+    "updateSuccess": "Ponente actualizado.",
+    "photoUploadSuccess": "Foto subida con éxito.",
+    "uploadPhoto": "Subir foto",
+    "total_one": "{{count}} ponente",
+    "total_other": "{{count}} ponentes",
+    "form": {
+      "name": "Nombre completo",
+      "bio": "Biografía",
+      "bioPlaceholder": "Descripción del ponente...",
+      "email": "Email de contacto"
+    }
+  },
+  "users": {
+    "title": "Usuarios",
+    "empty": "No hay usuarios registrados.",
+    "emptyDescription": "Crea usuarios para que accedan a tu organización.",
+    "create": "Nuevo usuario",
+    "edit": "Editar usuario",
+    "deactivateConfirm": "¿Desactivar este usuario? Ya no podrá acceder al sistema.",
+    "deactivateSuccess": "Usuario desactivado.",
+    "createSuccess": "Usuario creado.",
+    "updateSuccess": "Usuario actualizado.",
+    "active": "Activo",
+    "inactive": "Inactivo",
+    "total_one": "{{count}} usuario",
+    "total_other": "{{count}} usuarios",
+    "form": {
+      "email": "Email",
+      "password": "Contraseña",
+      "passwordHint": "Mínimo 8 caracteres",
+      "passwordOptional": "Dejar vacío para no cambiar",
+      "fullName": "Nombre completo",
+      "role": "Rol"
+    },
+    "roles": {
+      "admin": "Administrador",
+      "promotor": "Promotor",
+      "asistente": "Asistente"
+    }
+  },
+  "profile": {
+    "title": "Mi perfil",
+    "editSuccess": "Perfil actualizado.",
+    "role": "Rol",
+    "email": "Email",
+    "form": {
+      "fullName": "Nombre completo",
+      "email": "Email"
+    }
   },
   "common": {
     "loading": "Cargando...",
@@ -90,7 +200,12 @@
     "delete": "Eliminar",
     "edit": "Editar",
     "create": "Crear",
-    "confirm": "Confirmar"
+    "confirm": "Confirmar",
+    "close": "Cerrar",
+    "actions": "Acciones",
+    "deactivate": "Desactivar",
+    "uploadImage": "Subir imagen",
+    "optional": "opcional"
   },
   "errors": {
     "AUTH_ERROR": "Error de autenticación",

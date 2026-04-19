@@ -1,3 +1,5 @@
 export { EventCard } from './EventCard'
 export { EventSearch } from './EventSearch'
 export { EventStatusBadge } from './EventStatusBadge'
+export { SessionFormModal } from './SessionFormModal'
+export { AttendeesModal } from './AttendeesModal'
